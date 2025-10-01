@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Counter App</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f7dda8;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 3rem;
+      color: #333;
+    }
+
+    #number {
+      font-size: 5rem;
+      margin-bottom: 30px;
+      font-weight: bold;
+      color: black;
+      transition: color 0.3s ease;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 0 10px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: #4CAF50;
+      color: white;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    #decrease {
+      background-color: #f44336;
+    }
+
+    #decrease:hover {
+      background-color: #d7372d;
+    }
+
+    #reset {
+      background-color: #2196F3;
+    }
+
+    #reset:hover {
+      background-color: #1976d2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Counter App</h1>
+  <div id="number">0</div>
+  <div>
+    <button id="increase">Increase</button>
+    <button id="decrease">Decrease</button>
+    <button id="reset">Reset</button>
+  </div>
+
+  <script>
+    const numberEl = document.getElementById("number");
+    const increaseBtn = document.getElementById("increase");
+    const decreaseBtn = document.getElementById("decrease");
+    const resetBtn = document.getElementById("reset");
+
+    let count = 0;
+
+    function updateDisplay() {
+      numberEl.textContent = count;
+      if (count > 0) {
+        numberEl.style.color = "green";
+      } else if (count < 0) {
+        numberEl.style.color = "red";
+      } else {
+        numberEl.style.color = "black";
+      }
+    }
+
+    increaseBtn.addEventListener("click", () => {
+      count++;
+      updateDisplay();
+    });
+
+    decreaseBtn.addEventListener("click", () => {
+      count--;
+      updateDisplay();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      updateDisplay();
+    });
+  </script>
+</body>
+</html>
